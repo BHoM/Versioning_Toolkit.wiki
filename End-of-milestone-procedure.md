@@ -16,3 +16,8 @@ call "$(TargetDir)PostBuild.exe" ..\..\..\ "C:\ProgramData\BHoM\Upgrades"
    - Copy the `Upgrades.json` of the current upgrader from `ProgramData/BHoM/Upgrades` into the one inside that upgrader project.
    - In post-build: delete the call to PostBuild and replace it with `xcopy /Y /I /E "$(TargetDir)Upgrades.json" C:\ProgramData\BHoM\Upgrades\BHoMUpgraderXX` where `XX` is the current version number
    - Remove the dependency to PostBuild (it's a project dependency)
+
+3. Update AssemblyFileVersion of 
+   - BHoMUpgrader
+   - PostBuild
+   - Versioning_oM
