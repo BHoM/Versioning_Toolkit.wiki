@@ -20,4 +20,3 @@ call "$(TargetDir)PostBuild.exe" ..\..\..\ "C:\ProgramData\BHoM\Upgrades"
 3. Update AssemblyFileVersion of 
    - BHoMUpgrader
    - PostBuild
-   - Versioning_oM
