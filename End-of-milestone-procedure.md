@@ -1,7 +1,7 @@
 1. Create the project for the new upgrader (as a console application)
    - Add reference to the `PostBuild` and `BHoMUpgrader` projects
    - Make sure you fill in the assembly info
-   - Set the build folder to `Build\`
+   - Set the build folder to `Build\` - ensure this is done for both `debug` and `release` configurations
    - Copy the `Converter.cs` file from a previous version and delete all the private methods. In the constructor, only keep the assignment of the property `PreviousVersion` (make sure you correct it). Also correct the namespace.
    - Copy the `Upgrades.json` file from the previous version and delete any potential versioning it contains.
    - Copy the `Program.cs` file from a previous version. make sure to correct the namespace.
