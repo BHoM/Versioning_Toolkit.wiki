@@ -14,6 +14,7 @@ call "$(TargetDir)PostBuild.exe" ..\..\..\ "C:\ProgramData\BHoM\Upgrades"
 
 2. Freeze current version
    - Copy the `Upgrades.json` of the current upgrader from `ProgramData/BHoM/Upgrades` into the one inside that upgrader project.
+   - Ensure the CopyToOutputDirectory setting is set to `Copy Always` for this `Upgrades.json` file.
    - In post-build: delete the call to PostBuild and replace it with `xcopy /Y /I /E "$(TargetDir)Upgrades.json" C:\ProgramData\BHoM\Upgrades\BHoMUpgraderXX` where `XX` is the current version number
    - Remove the dependency to PostBuild (it's a project dependency)
 
