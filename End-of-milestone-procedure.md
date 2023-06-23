@@ -1,4 +1,4 @@
-1. Create the project for the new upgrader (as a console application)
+1. Create the project for the new upgrader (as a console application on .NetFramework4.7.2)
    - Add reference to the `PostBuild` and `BHoMUpgrader` projects
    - Make sure you fill in the assembly info
    - Set the build folder to `Build\` - ensure this is done for both `debug` and `release` configurations
