@@ -12,6 +12,8 @@ xcopy /Y /I /E "$(TargetDir)BHoMUpgraderXX.exe" C:\ProgramData\BHoM\Upgrades\BHo
 call "$(TargetDir)PostBuild.exe" ..\..\..\ "C:\ProgramData\BHoM\Upgrades"
 ```
 
+**DO NOT COMPILE THE TOOLKIT UNTIL AFTER STEP 2 BELOW - YOU WILL LOSE THE UPGRADES FILE FOR THE PREVIOUS VERSION IF YOU DO**
+
 2. Freeze current version
    - Copy the `Upgrades.json` of the current upgrader from `ProgramData/BHoM/Upgrades` into the one inside that upgrader project.
    - Ensure the CopyToOutputDirectory setting is set to `Copy Always` for this `Upgrades.json` file.
