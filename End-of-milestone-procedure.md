@@ -1,25 +1,56 @@
-1. Create the project for the new upgrader (as a console application on .NetFramework4.7.2)
-   - Add reference to the `PostBuild` and `BHoMUpgrader` projects
-   - Make sure you fill in the assembly info
-   - Set the build folder to `Build\` - ensure this is done for both `debug` and `release` configurations
-   - Copy the `Converter.cs` file from a previous version and delete all the private methods. In the constructor, only keep the assignment of the property `PreviousVersion` (make sure you correct it). Also correct the namespace.
-   - Copy the `Upgrades.json` file from the previous version and delete any potential versioning it contains.
-   - Copy the `Program.cs` file from a previous version. make sure to correct the namespace.
-   - In post build, add those lines (where `XX` is the current version number):
+1. Freeze current version
+   - Locate the latest json file from `C:\ProgramData\BHoM\Upgrades\BHoMUpgrades\Upgrades`. The name should be `vXY.json` where `X` and `Y` are the major and minor version number of the milestone that is currently ending.
+   - Copy that file into the `Upgrades` folder of the `BHoMUpgrades` project.
+   - Make sure that file appears in Visual Studio
+
+2. Prepare new version
+   - Create a new cs file in the `CustomUpgrades` folder of the `BHoMUpgrades` project. 
+   - Below is the templates the template. Just replace `X` with the major version number and `Y` with the minor version number. make sure those version numbers are matching the milestone that is currently starting.
+
+```c#
+/*
+ * This file is part of the Buildings and Habitats object Model (BHoM)
+ * Copyright (c) 2015 - 2025, the respective contributors. All rights reserved.
+ *
+ * Each contributor holds copyright over their respective contributions.
+ * The project versioning (Git) records all such contribution source information.
+ *                                           
+ *                                                                              
+ * The BHoM is free software: you can redistribute it and/or modify         
+ * it under the terms of the GNU Lesser General Public License as published by  
+ * the Free Software Foundation, either version 3.0 of the License, or          
+ * (at your option) any later version.                                          
+ *                                                                              
+ * The BHoM is distributed in the hope that it will be useful,              
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of               
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the                 
+ * GNU Lesser General Public License for more details.                          
+ *                                                                            
+ * You should have received a copy of the GNU Lesser General Public License     
+ * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
+ */
+
+using BH.oM.Versioning;
+using System.Collections.Generic;
+using System;
+
+namespace BH.Upgraders
+{
+    [Upgrader(X, Y)]
+    public static class vXY
+    {
+        /***************************************************/
+        /**** Public Methods                            ****/
+        /***************************************************/
+
+        /***************************************************/
+    }
+}
 ```
-xcopy /Y /I /E "$(TargetDir)*.dll" C:\ProgramData\BHoM\Upgrades\BHoMUpgraderXX
-xcopy /Y /I /E "$(TargetDir)BHoMUpgraderXX.exe" C:\ProgramData\BHoM\Upgrades\BHoMUpgraderXX
-call "$(TargetDir)PostBuild.exe" ..\..\..\ "C:\ProgramData\BHoM\Upgrades"
-```
 
-**DO NOT COMPILE THE TOOLKIT UNTIL AFTER STEP 2 BELOW - YOU WILL END UP WITH AN UPGRADES FILE USING VERSIONING INFORMATION FROM YOUR OWN MACHINE IF YOU DO WHICH MAY NOT REFLECT THE BETA**
+3. Update post-build events
+   - update the version number of the target json file on the line that calls `PostBuild.exe`
 
-2. Freeze current version
-   - Copy the `Upgrades.json` of the current upgrader from `ProgramData/BHoM/Upgrades` into the one inside that upgrader project.
-   - Ensure the CopyToOutputDirectory setting is set to `Copy Always` for this `Upgrades.json` file (in the properties of the file itself).
-   - In post-build: delete the call to PostBuild and replace it with `xcopy /Y /I /E "$(TargetDir)Upgrades.json" C:\ProgramData\BHoM\Upgrades\BHoMUpgraderXX` where `XX` is the current version number
-   - Remove the dependency to PostBuild (it's a project dependency)
-
-3. Update AssemblyFileVersion of 
-   - BHoMUpgrader
+4. Update AssemblyFileVersion of 
+   - BHoMUpgrades
    - PostBuild
