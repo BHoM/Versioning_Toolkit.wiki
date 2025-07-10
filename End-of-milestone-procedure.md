@@ -6,8 +6,7 @@
 
 2. Prepare new version
    - Create a new cs file in the `CustomUpgrades` folder of the `BHoMUpgrades` project. 
-   - Below is the templates the template. Just replace `X` with the major version number and `Y` with the minor version number. make sure those version numbers are matching the milestone that is currently starting.
-
+   - Below is the template. Just replace `X` with the major version number and `Y` with the minor version number. make sure those version numbers are matching the milestone that is currently starting.
 ```c#
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
@@ -48,10 +47,52 @@ namespace BH.Upgraders
     }
 }
 ```
+   - Create an new json file called `vXY.json` in the `Upgrades` folder of the `BHoMUpgrades` project. Just replace `X` with the major version number and `Y` with the minor version number.
+   - Below is the template. make sure those version numbers are matching the milestone that is currently starting.
+```json
+{
+  "Namespace": {
+    "ToNew": {
+    },
+    "ToOld": {
+    }
+  },
+  "Type": {
+    "ToNew": {
+
+    },
+    "ToOld": {
+
+    }
+  },
+  "Method": {
+    "ToNew": {
+
+    },
+    "ToOld": {
+
+    }
+  },
+  "Property": {
+    "ToNew": {
+
+    },
+    "ToOld": {
+
+    }
+  },
+  "MessageForDeleted": {
+
+  },
+  "MessageForNoUpgrade": {
+
+  }
+}
+```
 
 3. Update post-build events
    - update the version number of the target json file on the line that calls `PostBuild.exe`
 
 4. Update AssemblyFileVersion of 
    - BHoMUpgrades
-   - PostBuild
+   - PostBuild (This one has an old format for the project file so the assembly info is stored in `\Properties\ASsemblyInfo.cs`)
