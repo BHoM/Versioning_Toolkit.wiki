@@ -95,4 +95,4 @@ namespace BH.Upgraders
 
 4. Update AssemblyFileVersion of 
    - BHoMUpgrades
-   - PostBuild (This one has an old format for the project file so the assembly info is stored in `\Properties\ASsemblyInfo.cs`)
+   - PostBuild (This one has an old format for the project file so the assembly info is stored in `\Properties\AssemblyInfo.cs`)
