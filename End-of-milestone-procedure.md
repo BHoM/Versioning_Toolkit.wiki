@@ -48,6 +48,7 @@ namespace BH.Upgraders
 }
 ```
    - Create an new json file called `vXY.json` in the `Upgrades` folder of the `BHoMUpgrades` project. Just replace `X` with the major version number and `Y` with the minor version number.
+   - Make sure that file appears in Visual Studio and that `CopyToOutputDirectory` is set to `Always`
    - Below is the template. make sure those version numbers are matching the milestone that is currently starting.
 ```json
 {
