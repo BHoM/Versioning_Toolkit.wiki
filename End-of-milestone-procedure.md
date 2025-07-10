@@ -2,7 +2,7 @@
    - Run the _alpha_ installer from the date of the release
    - Locate the latest json file from `C:\ProgramData\BHoM\Upgrades\BHoMUpgrades\Upgrades`. The name should be `vXY.json` where `X` and `Y` are the major and minor version number of the milestone that is currently ending.
    - Copy that file into the `Upgrades` folder of the `BHoMUpgrades` project.
-   - Make sure that file appears in Visual Studio
+   - Make sure that file appears in Visual Studio and that `CopyToOutputDirectory` is set to `Always`
 
 2. Prepare new version
    - Create a new cs file in the `CustomUpgrades` folder of the `BHoMUpgrades` project. 
