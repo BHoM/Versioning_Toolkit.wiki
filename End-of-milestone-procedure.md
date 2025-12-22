@@ -49,7 +49,7 @@ namespace BH.Upgraders
 ```
 
 3. Update post-build events
-   - update the version number of the target json file on the line that calls `PostBuild.exe`
+   - in BHoMUpgrades.csproj update the version number of the target json file on the line that calls `PostBuild.exe`
 
 4. Update AssemblyFileVersion of 
    - BHoMUpgrades
