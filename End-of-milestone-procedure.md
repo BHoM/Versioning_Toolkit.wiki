@@ -1,8 +1,9 @@
 1. Freeze current version
    - Run the _alpha_ installer from the date of the release
    - Locate the latest json file from `C:\ProgramData\BHoM\Upgrades\BHoMUpgrades\Upgrades`. The name should be `vXY.json` where `X` and `Y` are the major and minor version number of the milestone that is currently ending.
-   - Copy that file into the `Upgrades` folder of the `BHoMUpgrades` project.
+   - Copy that file into the `Upgrades` folder of the `BHoMUpgrades` project of the Versioning_Toolkit
    - Make sure that file appears in Visual Studio and that `CopyToOutputDirectory` is set to `Always`
+   - Commit these changes to the start of milestone PR.
 
 2. Prepare new version
    - Create a new cs file in the `CustomUpgrades` folder of the `BHoMUpgrades` project. 
@@ -50,7 +51,4 @@ namespace BH.Upgraders
 
 3. Update post-build events
    - in BHoMUpgrades.csproj update the version number of the target json file on the line that calls `PostBuild.exe`
-
-4. Update AssemblyFileVersion of 
-   - BHoMUpgrades
-   - PostBuild (This one has an old format for the project file so the assembly info is stored in `\Properties\AssemblyInfo.cs`)
+   - Commit these changes to the start of milestone PR.
